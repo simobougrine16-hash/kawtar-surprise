@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kawtar Said YESSS 🔥</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff4da6, #ff1a75);
+            margin: 0;
+            padding-top: 60px;
+            color: white;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 45px;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px white; }
+            to { text-shadow: 0 0 30px yellow; }
+        }
+
+        #meterContainer {
+            width: 80%;
+            margin: 30px auto;
+            background: white;
+            border-radius: 20px;
+        }
+
+        #meter {
+            width: 0%;
+            height: 30px;
+            background: #ff1a75;
+            border-radius: 20px;
+        }
+
+        #contract {
+            background: white;
+            color: black;
+            padding: 20px;
+            margin: 30px auto;
+            width: 85%;
+            border-radius: 15px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #25D366;
+            color: white;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>KAWTAR SAID YESSS 😍🔥</h1>
+
+<p>Mohammed has reached maximum happiness level.</p>
+
+<h2>Love Meter 💖</h2>
+<div id="meterContainer">
+    <div id="meter"></div>
+</div>
+
+<div id="contract">
+    <h3>Official Relationship Agreement 📜</h3>
+    <p>This certifies that Kawtar has officially accepted Mohammed as:</p>
+    <ul style="text-align:left;">
+        <li>✔ Favorite Human</li>
+        <li>✔ Certified Smile Producer</li>
+        <li>✔ Future Memory Creator</li>
+        <li>✔ Personal Happiness Distributor</li>
+    </ul>
+    <p>Status: ACTIVE 😌</p>
+</div>
+
+<button onclick="openWhatsApp()">Send Official Confirmation on WhatsApp 💬</button>
+
+<canvas id="confetti"></canvas>
+
+<script>
+    // Love Meter animation
+    let meter = document.getElementById("meter");
+    let width = 0;
+
+    let loveInterval = setInterval(() => {
+        if (width >= 100) {
+            clearInterval(loveInterval);
+        } else {
+            width++;
+            meter.style.width = width + "%";
+        }
+    }, 30);
+
+    // WhatsApp redirect (YOUR NUMBER ADDED)
+    function openWhatsApp() {
+        let phone = "212617669981";
+        let message = encodeURIComponent("I officially accepted Mohammed as my favorite human 😌💖");
+        window.open("https://wa.me/" + phone + "?text=" + message, "_blank");
+    }
+
+    // Confetti
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pieces = [];
+    for (let i = 0; i < 150; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 8 + 2,
+            speed: Math.random() * 3 + 2
+        });
+    }
+
+    function updateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "white";
+
+        pieces.forEach(p => {
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+            p.y += p.speed;
+
+            if (p.y > canvas.height) {
+                p.y = 0;
+                p.x = Math.random() * canvas.width;
+            }
+        });
+
+        requestAnimationFrame(updateConfetti);
+    }
+
+    updateConfetti();
+</script>
+
+</body>
+</html>
